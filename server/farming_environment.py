@@ -847,61 +847,69 @@ class FarmingEnvironment(Environment[FarmAction, FarmObservation, FarmState]):
         return 0.5 # Expansion bonus
 
     def _handle_wait(self) -> float:
-        # WS2 FIX 2: cap passive bonus for repeated waiting (patience-farm exploit)
+        """
+        HARDENED WAIT PENALTY (v2): Wait is always costly. No patience bonus.
+        The agent should NEVER choose wait when a productive action is available.
+        Penalties escalate with consecutive waits to force action.
+        """
         self._consecutive_wait_days += 1
-        waits = self._consecutive_wait_days
-        passive_multiplier = 1.0 if waits < 2 else 0.5 if waits < 4 else 0.0
+        consec_penalty = min(0.5, self._consecutive_wait_days * 0.1)
 
-        active_plots = sum(
-            1 for p in self._plots
-            if p.stage in ("seedling", "growing")
-        )
-
-        mature_plots = sum(
-            1 for p in self._plots
-            if p.stage == "mature"
-        )
-
+        mature_plots = sum(1 for p in self._plots if p.stage == "mature")
+        active_plots = sum(1 for p in self._plots if p.stage in ("seedling", "growing"))
         seeds_in_hand = sum(self._seed_inventory.values())
         empty_plots = sum(1 for p in self._plots if p.stage == "empty")
         idle_empty_plots = empty_plots if seeds_in_hand > 0 else 0
-
         storage_has_crops = any(v > 0 for v in self._storage.values())
 
         if mature_plots > 0:
-            # waiting with harvestable crops — risking withering
-            return round(-0.3 * mature_plots, 4)
-
-        if active_plots > 0 and idle_empty_plots == 0:
-            # PBRS Layer 1: patience only valuable during growth phase, not at harvest time
-            _, growth, _ = self._phase_weights()
-            return round(0.05 * active_plots * growth * passive_multiplier, 4)
+            # Crops about to wither — critical urgency!
+            return round(-1.0 - consec_penalty, 4)
 
         if idle_empty_plots > 0:
-            # has seeds and empty plots but not planting
-            return round(-0.1 * idle_empty_plots, 4)
+            # Seeds in hand, empty plots available — PLANT!
+            return round(-0.8 - consec_penalty, 4)
 
         if storage_has_crops and self._money > 0:
-            # has crops in storage ready to sell but waiting
-            return -0.2
+            # Harvested crops rotting — SELL!
+            return round(-0.5 - consec_penalty, 4)
 
-        # truly idle — no crops growing, no seeds, no storage, doing nothing
-        return -0.5
+        if active_plots > 0:
+            # Crops growing — should be irrigating, fertilizing, or ending day
+            return round(-0.3 - consec_penalty, 4)
+
+        # Truly idle (nothing to do) — still penalize but lighter
+        return round(-0.2 - consec_penalty, 4)
 
     def _daily_passive_reward(self) -> float:
+        """
+        Daily passive reward. v2: Adds harvest urgency escalating penalty
+        so the agent feels increasing pressure to harvest mature crops.
+        """
         reward = 0.0
 
-        # Scale passive rewards by difficulty (easier = more forgiving)
-        reward_scale = {1: 0.15, 2: 0.12, 3: 0.10}
-        daily_bonus = reward_scale.get(self.task_id, 0.1)
+        # Scale passive rewards by difficulty
+        reward_scale = {1: 0.10, 2: 0.08, 3: 0.06}
+        daily_bonus = reward_scale.get(self.task_id, 0.08)
 
         # PBRS Layer 1: passive reward weighted by growth phase
-        # Near-zero at episode start (plant, don't coast) and end (harvest, don't coast)
         _, growth, _ = self._phase_weights()
 
         for plot in self._plots:
-            if plot.stage in ("seedling", "growing", "mature"):
+            if plot.stage in ("seedling", "growing"):
                 reward += daily_bonus * plot.health * growth
+            elif plot.stage == "mature":
+                # Harvest urgency: escalating penalty each day crop sits un-harvested
+                # Day 1 after mature: -0.3, Day 2: -0.6, Day 3: -0.9 (then withers)
+                urgency = -0.3 * (1 + plot.days_mature)
+                reward += urgency
+
+        # Low-funds pressure signal
+        if self._money < 20:
+            reward -= 0.3
+        elif self._money < 50:
+            reward -= 0.1
+
         return round(reward, 4)
 
     def _post_advance_penalties(self) -> float:
