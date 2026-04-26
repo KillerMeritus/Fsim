@@ -364,6 +364,7 @@ def train():
         max_seq_length=1280,
         load_in_4bit=True,
         fast_inference=True,
+        enforce_eager=True,        # fixes vLLM torch.compile RuntimeError on T4/L4
         max_lora_rank=16,
         gpu_memory_utilization=0.75,
     )
