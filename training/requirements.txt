@@ -1,0 +1,10 @@
+unsloth[cu124-torch260]
+vllm
+trl==0.22.2
+transformers==4.56.2
+huggingface_hub==0.34.0
+datasets
+wandb
+requests
+matplotlib
+pandas
