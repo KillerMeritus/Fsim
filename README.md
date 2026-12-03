@@ -21,11 +21,11 @@ pinned: false
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ed?logo=docker&logoColor=white&style=flat-square)](Dockerfile)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white&style=flat-square)](https://fastapi.tiangolo.com)
 [![Gradio](https://img.shields.io/badge/UI-Gradio-ff7c00?style=flat-square&logo=gradio)](https://gradio.app)
-[![HF Space](https://img.shields.io/badge/🤗%20Live%20Demo-Space-orange?style=flat-square)](https://huggingface.co/spaces/your-username/FarmSimulation)
+[![HF Space](https://img.shields.io/badge/🤗%20Live%20Demo-Space-orange?style=flat-square)](https://huggingface.co/spaces/Atharva2710/FarmSimulation)
 
 ---
 
-[**Live Demo →**](https://huggingface.co/spaces/your-username/FarmSimulation) · [**API Docs →**](#-api-reference) · [**Quick Start →**](#-quick-start) · [**Task Curriculum →**](#-task-curriculum)
+[**Live Demo →**](https://huggingface.co/spaces/Atharva2710/FarmSimulation) · [**API Docs →**](#-api-reference) · [**Quick Start →**](#-quick-start) · [**Task Curriculum →**](#-task-curriculum)
 
 </div>
 
@@ -436,8 +436,8 @@ The same clamping is applied at the episode and grader levels in `tasks.py`.
 
 ```bash
 # 1. Clone and install
-git clone https://github.com/your-username/FarmSimulation.git
-cd FarmSimulation
+git clone https://github.com/KillerMeritus/Fsim.git
+cd Fsim
 pip install -e .
 
 # 2. Start the environment server + Gradio dashboard
@@ -694,7 +694,7 @@ We welcome contributions that improve the environment's realism, extend the task
 
 ```bash
 # 1. Fork and clone
-git clone https://github.com/your-username/FarmSimulation.git
+git clone https://github.com/KillerMeritus/Fsim.git
 
 # 2. Create a feature branch
 git checkout -b feat/my-improvement
@@ -726,7 +726,7 @@ If you use this environment in research, please cite:
   title  = {FarmSimulation: A Physics-Grounded RL Environment for Precision Agriculture},
   year   = {2026},
   note   = {Meta PyTorch Hackathon — OpenEnv compatible},
-  url    = {https://huggingface.co/spaces/your-username/FarmSimulation}
+  url    = {https://huggingface.co/spaces/Atharva2710/FarmSimulation}
 }
 ```
 
