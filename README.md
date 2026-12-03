@@ -21,11 +21,10 @@ pinned: false
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ed?logo=docker&logoColor=white&style=flat-square)](Dockerfile)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white&style=flat-square)](https://fastapi.tiangolo.com)
 [![Gradio](https://img.shields.io/badge/UI-Gradio-ff7c00?style=flat-square&logo=gradio)](https://gradio.app)
-[![HF Space](https://img.shields.io/badge/🤗%20Live%20Demo-Space-orange?style=flat-square)](https://huggingface.co/spaces/Atharva2710/FarmSimulation)
 
 ---
 
-[**Live Demo →**](https://huggingface.co/spaces/Atharva2710/FarmSimulation) · [**API Docs →**](#-api-reference) · [**Quick Start →**](#-quick-start) · [**Task Curriculum →**](#-task-curriculum)
+[**Team repository**](https://github.com/Atharva2710/FarmSimulation) · [**API Docs →**](#-api-reference) · [**Quick Start →**](#-quick-start) · [**Task Curriculum →**](#-task-curriculum)
 
 </div>
 
@@ -726,7 +725,7 @@ If you use this environment in research, please cite:
   title  = {FarmSimulation: A Physics-Grounded RL Environment for Precision Agriculture},
   year   = {2026},
   note   = {Meta PyTorch Hackathon — OpenEnv compatible},
-  url    = {https://huggingface.co/spaces/Atharva2710/FarmSimulation}
+  url    = {https://github.com/Atharva2710/FarmSimulation}
 }
 ```
 
